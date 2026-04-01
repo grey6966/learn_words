@@ -1,154 +1,131 @@
-# 背单词应用
+# 📚 背单词应用 - Learn Words
 
-一个基于 Java Spring Boot + Vue 3 + MySQL 的全栈背单词应用。
+基于 **Spring Boot + Vue 3 + MySQL** 的全栈背单词应用
 
-## 功能特性
+## ✨ 功能特性
 
-- 📖 单词卡片翻转学习
-- ✅ 自动记录「认识/不认识」状态
-- 📝 错词本复习功能
-- 📊 学习进度统计展示
-- 🎓 三级学习进度（不认识 → 认识 → 已掌握）
+- 🎯 **单词卡片翻转学习** - 3D翻转效果，先看单词再看释义
+- ✅ **学习状态记录** - 自动记录"认识/不认识"的学习状态
+- 📖 **错词本复习** - 自动收集错题，支持针对性复习和移除
+- 📊 **进度统计展示** - 环形进度条、统计面板、饼图数据可视化
 
-## 技术栈
+## 🏗️ 技术栈
 
 ### 后端
-- Java 17
-- Spring Boot 3.2.0
-- Spring Data JPA
+- Java 11
+- Spring Boot 2.7.18
+- MyBatis-Plus 3.5.3.1
 - MySQL 8.0
 
 ### 前端
-- Vue 3
+- Vue 3 (Composition API)
+- Vite
 - Vue Router 4
 - Axios
-- Vite
+- Chart.js + vue-chartjs
 
-## 环境要求
-
-- JDK 17+
-- Node.js 16+
-- MySQL 8.0+
-- Maven 3.6+
-
-## 快速开始
+## 🚀 启动步骤
 
 ### 1. 数据库初始化
 
-首先确保 MySQL 服务已启动，然后执行初始化脚本：
+确保本地MySQL 8.0已启动，然后执行SQL脚本：
 
 ```bash
-mysql -u root -p < init.sql
+# 方式1: 使用MySQL命令行
+mysql -h127.0.0.1 -uroot -proot < backend/src/main/resources/schema.sql
+
+# 方式2: 在MySQL客户端手动执行 source /path/to/schema.sql
 ```
 
-或者在 MySQL 客户端中执行：
-
-```sql
-source /path/to/init.sql;
-```
-
-数据库配置（可在 `backend/src/main/resources/application.properties` 中修改）：
+数据库配置信息：
 - 地址：127.0.0.1:3306
+- 数据库：learn_words
 - 用户名：root
 - 密码：root
-- 数据库名：learn_words
 
 ### 2. 启动后端服务
 
-进入后端目录：
-
 ```bash
 cd backend
-```
 
-使用 Maven 编译并运行：
-
-```bash
+# Maven构建并启动
 mvn clean install
 mvn spring-boot:run
 ```
 
-后端服务将在 http://localhost:8080 启动
+后端服务将在 `http://localhost:8080` 启动
 
 ### 3. 启动前端服务
 
-打开新终端，进入前端目录：
-
 ```bash
 cd frontend
-```
 
-安装依赖：
-
-```bash
+# 安装依赖
 npm install
-```
 
-启动开发服务器：
-
-```bash
+# 启动开发服务器
 npm run dev
 ```
 
-前端应用将在 http://localhost:5173 启动
+前端服务将在 `http://localhost:3000` 启动
 
-## 项目结构
+## 📁 项目结构
 
 ```
 task-learn-words/
-├── backend/                    # 后端项目
+├── backend/                    # Spring Boot后端
+│   ├── src/main/java/
+│   │   └── com/learnwords/
+│   │       ├── common/         # 通用类
+│   │       ├── controller/     # 控制器
+│   │       ├── dto/            # 数据传输对象
+│   │       ├── entity/         # 实体类
+│   │       ├── mapper/         # MyBatis Mapper
+│   │       ├── service/        # 业务逻辑
+│   │       ├── vo/             # 视图对象
+│   │       └── LearnWordsApplication.java  # 启动类
+│   └── src/main/resources/
+│       ├── schema.sql          # 数据库初始化脚本
+│       └── application.yml     # 配置文件
+├── frontend/                   # Vue 3前端
 │   ├── src/
-│   │   └── main/
-│   │       ├── java/com/learnwords/
-│   │       │   ├── config/     # 配置类
-│   │       │   ├── controller/ # REST 控制器
-│   │       │   ├── entity/     # 实体类
-│   │       │   ├── repository/ # 数据访问层
-│   │       │   ├── service/    # 业务逻辑层
-│   │       │   └── LearnWordsApplication.java
-│   │       └── resources/
-│   │           └── application.properties
-│   └── pom.xml
-├── frontend/                   # 前端项目
-│   ├── src/
-│   │   ├── api/               # API 接口
-│   │   ├── components/        # 组件
-│   │   ├── router/            # 路由配置
-│   │   ├── views/             # 页面组件
-│   │   ├── App.vue
-│   │   └── main.js
+│   │   ├── api/                # API接口
+│   │   ├── router/             # 路由配置
+│   │   ├── views/              # 页面组件
+│   │   ├── App.vue             # 根组件
+│   │   ├── main.js             # 入口文件
+│   │   └── style.css           # 全局样式
 │   ├── index.html
 │   ├── package.json
 │   └── vite.config.js
-├── init.sql                    # 数据库初始化脚本
 └── README.md
 ```
 
-## API 接口
+## 🔌 API接口
 
-### 单词相关
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | /api/words/study | 获取待学习的单词列表 |
+| GET | /api/words/error | 获取错词本单词列表 |
+| POST | /api/words/study | 提交学习结果 |
+| GET | /api/words/progress | 获取学习进度统计 |
+| GET | /api/words/list | 获取所有单词 |
 
-- `GET /api/words` - 获取所有单词
-- `GET /api/words/with-progress` - 获取所有单词及进度
-- `GET /api/words/{id}` - 根据 ID 获取单词
-- `GET /api/words/{id}/progress` - 获取单词学习进度
-- `POST /api/words/{id}/know` - 标记为认识
-- `POST /api/words/{id}/dont-know` - 标记为不认识
-- `GET /api/words/wrong` - 获取错词列表
-- `GET /api/words/statistics` - 获取学习统计数据
+## 🎮 使用说明
 
-## 使用说明
+1. **学习单词**
+   - 点击单词卡片翻转查看释义
+   - 点击"✅ 认识"或"❌ 不认识"按钮提交学习结果
+   - 系统自动记录学习状态
 
-1. **首页**：查看学习进度和统计数据
-2. **开始学习**：进入单词卡片学习模式，点击卡片翻转查看释义，点击「认识」或「不认识」记录学习状态
-3. **错词本**：查看所有标记为「不认识」的单词，可以重新标记为已记住
+2. **错词复习**
+   - 在"错词本"页面查看所有标记为"不认识"的单词
+   - 点击"✅ 已掌握"将单词从错词本移除
 
-## 学习状态说明
+3. **查看进度**
+   - 在"学习进度"页面查看总体完成率
+   - 查看学习分布饼图和各项统计数据
 
-- **不认识 (UNKNOWN)**：初次学习或标记为不认识
-- **认识 (KNOW)**：标记一次认识
-- **已掌握 (MASTERED)**：连续标记两次认识
+---
 
-## 许可证 
-
-MIT License
+**祝您学习愉快！🎉**
