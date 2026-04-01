@@ -149,6 +149,6 @@ task-learn-words/
 - **认识 (KNOW)**：标记一次认识
 - **已掌握 (MASTERED)**：连续标记两次认识
 
-## 许可证
+## 许可证 
 
 MIT License
